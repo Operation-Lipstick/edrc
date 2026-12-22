@@ -46,11 +46,11 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 2: download EDRCync
 
 1. Open this repo's **Releases** page (right side of the repo's main page, or `/releases` after the repo's address). You need to be signed in to GitHub with access to this repo.
-2. From the newest release, download **`EDRCync-Setup-1.3.3.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.3.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
+2. From the newest release, download **`EDRCync-Setup-1.3.5.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.5.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
 3. **Check the download arrived unchanged.** Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\EDRCync-Setup-1.3.3.exe -Algorithm SHA256
+   Get-FileHash .\EDRCync-Setup-1.3.5.exe -Algorithm SHA256
    ```
 
    Compare the long number with the one in `CHECKSUMS.txt` (and in the release notes). If they differ, don't run the file: download it again, and tell whoever shared it.
@@ -58,7 +58,7 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 3: install EDRCync
 
 1. **Close Elite Dangerous** if it's running. You'll start it again in Step 4.
-2. Run **`EDRCync-Setup-1.3.3.exe`**.
+2. Run **`EDRCync-Setup-1.3.5.exe`**.
 3. **Windows SmartScreen** may warn that the publisher is unknown, because the installer isn't code-signed yet. Choose **More info**, then **Run anyway**.
 4. Leave both boxes ticked:
    - **Install the ViGEmBus game pad driver.** The phone's joysticks need it. Windows asks once for administrator permission. If you already have ViGEmBus (from another controller tool), this box doesn't show.
@@ -183,7 +183,7 @@ EDRC sends nothing about you or your game anywhere. It uses these services:
 
 ## Updating and uninstalling
 
-- **Updating (1.3.3 and newer):** when a new version is out, EDRCync's tray menu says **Update to x.y.z** and the pairing window shows a line about it. Nothing opens by itself. Click it, press **Update** to download (a bar shows the progress), then **Install**. EDRCync closes for a few seconds and comes back in the tray; the phone reconnects by itself, and the joystick stays plugged in, so Elite needn't restart. Best done while docked.
+- **Updating (1.3.5 and newer):** when a new version is out, EDRCync's tray menu says **Update to x.y.z** and the pairing window shows a line about it. Nothing opens by itself. Click it, press **Update** to download (a bar shows the progress), then **Install**. EDRCync closes for a few seconds and comes back in the tray; the phone reconnects by itself, and the joystick stays plugged in, so Elite needn't restart. Best done while docked.
 - **Updating by hand** (from 1.3.2 or older, or any time): download the new release and run its setup over the old one. It stops the running EDRCync, keeps your pairing and settings, and starts EDRCync again at the end.
 - **Uninstalling:** Windows Settings, Apps, **EDRCync**. This removes the program, its codes, the pairing and the startup entry. The log folder (`%LOCALAPPDATA%\EDRC`) is kept. The ViGEmBus driver stays: uninstall **Nefarius Virtual Gamepad Emulation Bus Driver** from Apps if nothing else uses it.
 
