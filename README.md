@@ -46,11 +46,11 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 2: download EDRCync
 
 1. Open this repo's **Releases** page (right side of the repo's main page, or `/releases` after the repo's address). You need to be signed in to GitHub with access to this repo.
-2. From the newest release, download **`EDRCync-Setup-1.3.1.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.1.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
+2. From the newest release, download **`EDRCync-Setup-1.3.2.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.2.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
 3. **Check the download arrived unchanged.** Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\EDRCync-Setup-1.3.1.exe -Algorithm SHA256
+   Get-FileHash .\EDRCync-Setup-1.3.2.exe -Algorithm SHA256
    ```
 
    Compare the long number with the one in `CHECKSUMS.txt` (and in the release notes). If they differ, don't run the file: download it again, and tell whoever shared it.
@@ -58,7 +58,7 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 3: install EDRCync
 
 1. **Close Elite Dangerous** if it's running. You'll start it again in Step 4.
-2. Run **`EDRCync-Setup-1.3.1.exe`**.
+2. Run **`EDRCync-Setup-1.3.2.exe`**.
 3. **Windows SmartScreen** may warn that the publisher is unknown, because the installer isn't code-signed yet. Choose **More info**, then **Run anyway**.
 4. Leave both boxes ticked:
    - **Install the ViGEmBus game pad driver.** The phone's joysticks need it. Windows asks once for administrator permission. If you already have ViGEmBus (from another controller tool), this box doesn't show.
