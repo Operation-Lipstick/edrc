@@ -1,6 +1,6 @@
 # EDRCync setup: instructions for Claude
 
-You are helping a player set up EDRC on their Windows gaming PC. EDRC turns an iPhone into a remote for Elite Dangerous. The PC side is one program, EDRCync. The player gave you this folder (the release zip, or the Operation-Lipstick/edrc repo, whose Releases page has the installer): it holds `EDRCync-Setup-1.3.6.exe` (in the zip), `CHECKSUMS.txt`, `README.md` (the player's own guide), `check-edrc.ps1` (a read-only health check) and `edrc-restart.ps1`. Read `README.md` first.
+You are helping a player set up EDRC on their Windows gaming PC. EDRC turns an iPhone into a remote for Elite Dangerous. The PC side is one program, EDRCync. The player gave you this folder (the release zip, or the Operation-Lipstick/edrc repo, whose Releases page has the installer): it holds `EDRCync-Setup-1.3.7.exe` (in the zip), `CHECKSUMS.txt`, `README.md` (the player's own guide), `check-edrc.ps1` (a read-only health check) and `edrc-restart.ps1`. Read `README.md` first.
 
 If you can run commands (Claude Code, or a Claude app with a shell), do the checks yourself. If you can't, walk the player through each step and ask them to paste the output of `check-edrc.ps1`.
 
@@ -34,7 +34,7 @@ EDRCync (`%LOCALAPPDATA%\Programs\EDRC\EDRCync.exe`, Rust, no Python) runs in th
 
 Around it:
 
-- **Pairing service** (`https://edrc-pair.laynekudo.workers.dev`) introduces the phone to the PC, then the link is direct. A pairing code (QR) works once for 10 minutes; the phone then shows a 4-digit number that the player approves in the EDRCync window. Approved phones can press game controls only (a fixed list of control routes), never pair or manage phones. EDRCync also asks the service for the newest version at start and every 6 hours (`--no-update-check` turns it off); an update installs only when the player presses Update and then Install in EDRCync's update window, and only when its signature matches the release key built into EDRCync. EDRCync and the phone use Cloudflare STUN (`stun.cloudflare.com`) unless `EDRC_STUN=off`, and Cloudflare's TURN relay (logins from the pairing service, only for approved phones) when a network blocks direct links.
+- **Pairing service** (`https://edrc-pair.ed-territory-sync.workers.dev`) introduces the phone to the PC, then the link is direct. A pairing code (QR) works once for 10 minutes; the phone then shows a 4-digit number that the player approves in the EDRCync window. Approved phones can press game controls only (a fixed list of control routes), never pair or manage phones. EDRCync also asks the service for the newest version at start and every 6 hours (`--no-update-check` turns it off); an update installs only when the player presses Update and then Install in EDRCync's update window, and only when its signature matches the release key built into EDRCync. EDRCync and the phone use Cloudflare STUN (`stun.cloudflare.com`) unless `EDRC_STUN=off`, and Cloudflare's TURN relay (logins from the pairing service, only for approved phones) when a network blocks direct links.
 - **iPhone app EDRC** (TestFlight) is a full-screen view of the remote page. It opens `edrc://pair?...` links from the pairing QR code.
 - **Log:** `%LOCALAPPDATA%\EDRC\edrcync.log`.
 - **Start with Windows:** registry value `EDRCync` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (`"...\EDRCync.exe" --hidden`). The tray menu switches it on and off.
@@ -53,7 +53,7 @@ Around it:
    powershell -NoProfile -ExecutionPolicy Bypass -File .\check-edrc.ps1
    ```
 
-2. **Install.** First compare `Get-FileHash .\EDRCync-Setup-1.3.6.exe` with `CHECKSUMS.txt`; if they differ, stop and tell the player not to run it. Then, with the player's yes, run `EDRCync-Setup-1.3.6.exe` and let the player click through it.
+2. **Install.** First compare `Get-FileHash .\EDRCync-Setup-1.3.7.exe` with `CHECKSUMS.txt`; if they differ, stop and tell the player not to run it. Then, with the player's yes, run `EDRCync-Setup-1.3.7.exe` and let the player click through it.
    - SmartScreen may warn about an unknown publisher (More info, then Run anyway).
    - Keep "ViGEmBus game pad driver" and "Start with Windows" ticked.
    - It replaces an older EDRC (1.2.0, the Python version) in place: the old shortcuts and startup entry go, the pairing stays.

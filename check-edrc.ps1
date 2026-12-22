@@ -58,7 +58,7 @@ if ($game) {
 } else { Info "Elite not running" }
 
 # Pairing service reachable
-try { $r = Invoke-WebRequest 'https://edrc-pair.laynekudo.workers.dev/app/' -UseBasicParsing -TimeoutSec 10; Ok "pairing service reachable ($($r.StatusCode))" }
+try { $r = Invoke-WebRequest 'https://edrc-pair.ed-territory-sync.workers.dev/app/' -UseBasicParsing -TimeoutSec 10; Ok "pairing service reachable ($($r.StatusCode))" }
 catch { Fix "pairing service not reachable: check the internet connection or firewall" }
 
 # Log (last lines, codes masked)

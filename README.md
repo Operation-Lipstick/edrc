@@ -46,11 +46,11 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 2: download EDRCync
 
 1. Open this repo's **Releases** page (right side of the repo's main page, or `/releases` after the repo's address). You need to be signed in to GitHub with access to this repo.
-2. From the newest release, download **`EDRCync-Setup-1.3.6.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.6.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
+2. From the newest release, download **`EDRCync-Setup-1.3.7.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.7.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
 3. **Check the download arrived unchanged.** Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\EDRCync-Setup-1.3.6.exe -Algorithm SHA256
+   Get-FileHash .\EDRCync-Setup-1.3.7.exe -Algorithm SHA256
    ```
 
    Compare the long number with the one in `CHECKSUMS.txt` (and in the release notes). If they differ, don't run the file: download it again, and tell whoever shared it.
@@ -58,7 +58,7 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 3: install EDRCync
 
 1. **Close Elite Dangerous** if it's running. You'll start it again in Step 4.
-2. Run **`EDRCync-Setup-1.3.6.exe`**.
+2. Run **`EDRCync-Setup-1.3.7.exe`**.
 3. **Windows SmartScreen** may warn that the publisher is unknown, because the installer isn't code-signed yet. Choose **More info**, then **Run anyway**.
 4. Leave both boxes ticked:
    - **Install the ViGEmBus game pad driver.** The phone's joysticks need it. Windows asks once for administrator permission. If you already have ViGEmBus (from another controller tool), this box doesn't show.
@@ -187,7 +187,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\check-edrc.ps1
 
 EDRC sends nothing about you or your game anywhere. It uses these services:
 
-- **The EDRC pairing service** (`edrc-pair.laynekudo.workers.dev`, on Cloudflare). It introduces your phone to your PC and passes the start of each connection (which addresses to try). It also serves the remote page to the app, and EDRCync asks it for the newest version at start and every 6 hours. It never sees the video or your button presses. To skip the version check, start `EDRCync.exe --no-update-check`.
+- **The EDRC pairing service** (`edrc-pair.ed-territory-sync.workers.dev`, on Cloudflare). It introduces your phone to your PC and passes the start of each connection (which addresses to try). It also serves the remote page to the app, and EDRCync asks it for the newest version at start and every 6 hours. It never sees the video or your button presses. To skip the version check, start `EDRCync.exe --no-update-check`.
 - **Updates are signed.** EDRCync installs an update only when its signature matches the release key built into EDRCync, and only from this repo's releases. The download is checked against the signed fingerprint before it runs. Nothing installs until you press Install.
 - **Cloudflare's STUN server** (`stun.cloudflare.com`). EDRCync and the phone ask it for their own internet address, so they can reach each other. To turn it off (then the phone works only on the PC's own network), set the Windows environment variable `EDRC_STUN` to `off`.
 - **Cloudflare's TURN relay.** When a network blocks the direct link, the video and controls go through Cloudflare's relay instead. It passes along packets that are already encrypted between your PC and your phone, so it can't see the picture or your presses. EDRCync gets short-lived relay logins (24 hours) from the pairing service once a phone is approved, checks that the relay answers, and tries again by itself if it can't reach it. With `EDRC_STUN` set to `off` it uses no relay either.
