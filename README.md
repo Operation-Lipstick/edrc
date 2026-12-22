@@ -46,11 +46,11 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 2: download EDRCync
 
 1. Open this repo's **Releases** page (right side of the repo's main page, or `/releases` after the repo's address). You need to be signed in to GitHub with access to this repo.
-2. From the newest release, download **`EDRCync-Setup-1.3.5.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.5.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
+2. From the newest release, download **`EDRCync-Setup-1.3.6.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.6.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
 3. **Check the download arrived unchanged.** Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\EDRCync-Setup-1.3.5.exe -Algorithm SHA256
+   Get-FileHash .\EDRCync-Setup-1.3.6.exe -Algorithm SHA256
    ```
 
    Compare the long number with the one in `CHECKSUMS.txt` (and in the release notes). If they differ, don't run the file: download it again, and tell whoever shared it.
@@ -58,7 +58,7 @@ Leave the app closed for now. You'll open it in Step 5.
 ## Step 3: install EDRCync
 
 1. **Close Elite Dangerous** if it's running. You'll start it again in Step 4.
-2. Run **`EDRCync-Setup-1.3.5.exe`**.
+2. Run **`EDRCync-Setup-1.3.6.exe`**.
 3. **Windows SmartScreen** may warn that the publisher is unknown, because the installer isn't code-signed yet. Choose **More info**, then **Run anyway**.
 4. Leave both boxes ticked:
    - **Install the ViGEmBus game pad driver.** The phone's joysticks need it. Windows asks once for administrator permission. If you already have ViGEmBus (from another controller tool), this box doesn't show.
@@ -115,6 +115,18 @@ If you run two Elite accounts at once, the switch button at the top left of the 
   - **Quit EDRCync**: stops it. The virtual pad stays plugged in on purpose, so Elite keeps its joystick.
 - **Phones:** the EDRCync window lists every paired phone. **Remove** cuts one off; **Remove every phone** resets the pairing.
 - **What a phone can do:** press your game keys, move the pad, the mouse and the game window, and start the game. It can't pair other phones, change settings or install anything.
+- **Starting the game from the phone (optional).** The phone's Start buttons need two things set up on the PC, in a file you make at `%LOCALAPPDATA%\EDRC\local.json`: a PowerShell script that starts Elite (`"start_script"`), and, if a second account runs in a second game through min-ed-launcher, that account's details. Example:
+
+  ```json
+  {
+    "main": "CMDR NAME ON THE MAIN ACCOUNT",
+    "start_script": "C:\\Games\\Start-Elite.ps1",
+    "second": { "name": "CMDR NAME ON THE SECOND ACCOUNT", "label": "Alt", "launcher": "C:\\...\\Elite Dangerous\\MinEdLauncher.exe",
+                "args": ["/frontier", "alt", "/edo", "/autorun", "/autoquit"], "low_graphics": true }
+  }
+  ```
+
+  The names only label the two game windows on the phone. Without this file the Start buttons say what is missing, and everything else works.
 - **Two programs in Task Manager:** `EDRCync.exe` (the app) and a second `EDRCync.exe` (the pad helper). That's normal.
 
 ## Fixing it from the phone
