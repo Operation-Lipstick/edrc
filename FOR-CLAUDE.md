@@ -67,7 +67,7 @@ Around it:
 
 5. **Pair the phone.**
    - The EDRCync window opens after Setup. Later: Start menu, EDRCync, or the tray icon.
-   - The player presses Make a pairing code and scans it in the EDRC app (Scan pairing code), or with the iPhone Camera.
+   - The player presses Generate a pairing code and scans it in the EDRC app (Scan pairing code), or with the iPhone Camera.
    - The phone shows a 4-digit number. They check it against the list in the EDRCync window and press Approve. Never approve a number the player doesn't see on their own phone.
    - A phone they don't recognise: Remove. "Remove every phone" resets the pairing completely.
    - If the window says pairing failed, read the end of `edrcync.log`.

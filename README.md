@@ -90,7 +90,7 @@ EDRC presses the **keyboard keys** bound in your current Elite bind preset, and 
 ## Step 5: pair your phone
 
 1. Open the **EDRCync window**: it opened after Setup. Later, use the Start menu (**EDRCync**) or click the tray icon.
-2. Press **Make a pairing code**. A QR code appears.
+2. Press **Generate a pairing code**. A QR code appears.
 3. Open **EDRC** on the iPhone and tap **Scan pairing code**. Point the phone at the QR code. (The iPhone's Camera app works too: tap the EDRC banner it shows.)
 4. The phone shows a **4-digit number**. The same number appears in the EDRCync window under **Phones paired with this PC**. Check it matches, then press **Approve**.
 
