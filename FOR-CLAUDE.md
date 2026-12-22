@@ -1,6 +1,6 @@
 # EDRCync setup: instructions for Claude
 
-You are helping a player set up EDRC on their Windows gaming PC. EDRC turns an iPhone into a remote for Elite Dangerous. The PC side is one program, EDRCync. The player gave you this folder (the release zip, or the Operation-Lipstick/edrc repo, whose Releases page has the installer): it holds `EDRCync-Setup-1.3.0.exe` (in the zip), `CHECKSUMS.txt`, `README.md` (the player's own guide), `check-edrc.ps1` (a read-only health check) and `edrc-restart.ps1`. Read `README.md` first.
+You are helping a player set up EDRC on their Windows gaming PC. EDRC turns an iPhone into a remote for Elite Dangerous. The PC side is one program, EDRCync. The player gave you this folder (the release zip, or the Operation-Lipstick/edrc repo, whose Releases page has the installer): it holds `EDRCync-Setup-1.3.1.exe` (in the zip), `CHECKSUMS.txt`, `README.md` (the player's own guide), `check-edrc.ps1` (a read-only health check) and `edrc-restart.ps1`. Read `README.md` first.
 
 If you can run commands (Claude Code, or a Claude app with a shell), do the checks yourself. If you can't, walk the player through each step and ask them to paste the output of `check-edrc.ps1`.
 
@@ -53,7 +53,7 @@ Around it:
    powershell -NoProfile -ExecutionPolicy Bypass -File .\check-edrc.ps1
    ```
 
-2. **Install.** First compare `Get-FileHash .\EDRCync-Setup-1.3.0.exe` with `CHECKSUMS.txt`; if they differ, stop and tell the player not to run it. Then, with the player's yes, run `EDRCync-Setup-1.3.0.exe` and let the player click through it.
+2. **Install.** First compare `Get-FileHash .\EDRCync-Setup-1.3.1.exe` with `CHECKSUMS.txt`; if they differ, stop and tell the player not to run it. Then, with the player's yes, run `EDRCync-Setup-1.3.1.exe` and let the player click through it.
    - SmartScreen may warn about an unknown publisher (More info, then Run anyway).
    - Keep "ViGEmBus game pad driver" and "Start with Windows" ticked.
    - It replaces an older EDRC (1.2.0, the Python version) in place: the old shortcuts and startup entry go, the pairing stays.
