@@ -9,6 +9,8 @@ EDRC has two parts:
 
 This guide takes you from nothing to flying. It takes about 15 minutes. If you use Claude (Claude Code or the Claude desktop app), it can do most of the checks for you: see [Let Claude set it up](#let-claude-set-it-up).
 
+**EDRC is a beta.** It has been used mostly on one PC with an NVIDIA card so far. AMD and Intel graphics should work but are barely tested, so please say how it goes on yours.
+
 ## Contents
 
 - [What you need](#what-you-need)
@@ -18,6 +20,7 @@ This guide takes you from nothing to flying. It takes about 15 minutes. If you u
 - [Step 4: get Elite ready](#step-4-get-elite-ready)
 - [Step 5: pair your phone](#step-5-pair-your-phone)
 - [Step 6: fly](#step-6-fly)
+- [Sound, controllers and button layouts](#sound-controllers-and-button-layouts)
 - [Using EDRCync day to day](#using-edrcync-day-to-day)
 - [Fixing it from the phone](#fixing-it-from-the-phone)
 - [Let Claude set it up](#let-claude-set-it-up)
@@ -32,38 +35,39 @@ This guide takes you from nothing to flying. It takes about 15 minutes. If you u
 - **Microsoft Edge WebView2**, for the EDRCync window. Windows 11 and up-to-date Windows 10 already have it.
 - **A graphics card with a hardware H.264 encoder.** Any recent NVIDIA, AMD or Intel graphics has one.
 - **Elite Dangerous** (Odyssey or Horizons), from Steam, Epic or Frontier.
-- **An iPhone**, and the TestFlight invite email for EDRC. Ask whoever shared this repo with you to add your email as a tester.
+- **An iPhone**, and a TestFlight invite for EDRC (a link or an email). Ask whoever shared this guide with you for one.
 - **Internet** on both the PC and the phone. They don't need to be on the same network: on strict networks the link goes through Cloudflare's relay, set up by itself.
 
 ## Step 1: install the iPhone app
 
-1. Open the TestFlight invite email on the iPhone.
-2. Tap the link. Install **TestFlight** from the App Store if it asks.
+1. Open the TestFlight invite on the iPhone and tap its link.
+2. Install **TestFlight** from the App Store if it asks.
 3. In TestFlight, install **EDRC**.
 
 Leave the app closed for now. You'll open it in Step 5.
 
 ## Step 2: download EDRCync
 
-1. Open this repo's **Releases** page (right side of the repo's main page, or `/releases` after the repo's address). You need to be signed in to GitHub with access to this repo.
-2. From the newest release, download **`EDRCync-Setup-1.3.7.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-1.3.7.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
+1. Open the [newest release](https://github.com/Operation-Lipstick/edrc/releases/latest). You don't need a GitHub account.
+2. Under **Assets**, download **`EDRCync-Setup-<version>.exe`** and **`CHECKSUMS.txt`**. Or download **`EDRCync-<version>.zip`**, which holds both plus the health check, the restart script and the Claude files from this repo.
 3. **Check the download arrived unchanged.** Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\EDRCync-Setup-1.3.7.exe -Algorithm SHA256
+   Get-FileHash .\EDRCync-Setup-*.exe -Algorithm SHA256
    ```
 
-   Compare the long number with the one in `CHECKSUMS.txt` (and in the release notes). If they differ, don't run the file: download it again, and tell whoever shared it.
+   Compare the long number with the one in `CHECKSUMS.txt`. If they differ, don't run the file: download it again, and tell whoever shared it.
 
 ## Step 3: install EDRCync
 
 1. **Close Elite Dangerous** if it's running. You'll start it again in Step 4.
-2. Run **`EDRCync-Setup-1.3.7.exe`**.
+2. Run the **`EDRCync-Setup`** file you downloaded.
 3. **Windows SmartScreen** may warn that the publisher is unknown, because the installer isn't code-signed yet. Choose **More info**, then **Run anyway**.
 4. Leave both boxes ticked:
    - **Install the ViGEmBus game pad driver.** The phone's joysticks need it. Windows asks once for administrator permission. If you already have ViGEmBus (from another controller tool), this box doesn't show.
    - **Start EDRCync when Windows starts.** Recommended: Elite only sees a controller that is plugged in when the game starts, so EDRCync should be running first.
-5. Finish the wizard. The **EDRCync window** opens at the end.
+5. Setup may ask for administrator permission once more, to add a Windows Firewall rule that **blocks** incoming connections to EDRCync. That's on purpose: EDRC doesn't need them, and it stops Windows asking about it over your game.
+6. Finish the wizard. The **EDRCync window** opens at the end.
 
 What it installed, for your Windows user only:
 
@@ -104,7 +108,18 @@ A pairing code works once and runs out after 10 minutes. Never approve a number 
 2. On the PC, **keep the Elite window in front**. The game only takes keys while it's the active window.
 3. On the phone, use the buttons for your binds and the two joysticks for roll, pitch and yaw. The status line at the bottom shows the connection and the video's frame rate.
 
+If buttons or sticks stop doing anything, open **Settings**, **Controls**, **Reset controls** on the phone. It lets go of every key and stick, wakes the virtual pad and brings the game to the front.
+
 If you run two Elite accounts at once, the switch button at the top left of the phone moves the controls and the video between the game windows.
+
+## Sound, controllers and button layouts
+
+All of these are in **Settings** on the phone.
+
+- **Game sound** (Controls, Game sound): plays Elite's own sound on the phone, never other apps' sound. The volume there changes the phone only, not the PC. If the phone is in silent mode, you may only hear the game through headphones.
+- **Bluetooth controller** (Controls, Controller): pair a controller with the iPhone in iOS Settings, Bluetooth, then press any button on it. You choose what each button and stick does, with separate presets for flying and docked. This part is new, so tell us if something doesn't work with yours.
+- **Button layouts** (Layouts): choose which buttons sit over the game when flying and when docked, and save them as presets.
+- **Start menu** (Game, Launch): start Elite from the phone. This needs a setup file on the PC, described in the next section.
 
 ## Using EDRCync day to day
 
@@ -175,6 +190,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\check-edrc.ps1
 | Black or no video | Run Elite in a window or borderless window. `edrcync.log` names the window it films and whether the hardware encoder started; "no hardware H.264 encoder" means update the graphics driver. |
 | The EDRCync window is blank | Install the Microsoft Edge WebView2 Runtime from Microsoft. |
 | "Port 8770 or 8771 is taken" | Another program holds EDRCync's port. The health check names it; that program has to move or stop. |
+| No game sound on the phone | Turn it on in the phone's Settings, Controls, Game sound. Turn silent mode off, or use headphones. |
+| The picture looks too dark or brown | Update EDRCync to 1.4.6 or newer. |
+| You have to pair again after an app update | Update the iPhone app to 1.4.6 or newer, which keeps the pairing. |
 | SmartScreen blocks the installer | More info, then Run anyway, after checking the SHA-256 (Step 2). |
 | Nothing helps | Uninstall EDRCync, install it again, and pair again. Send `edrcync.log` to whoever shared EDRC, after replacing any `t=...` value with `t=***`. |
 
