@@ -182,12 +182,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\check-edrc.ps1
 
 - **A phone can only drive your game after you approve it on your PC**, and you can remove it at any time.
 - **Your codes stay on your PC, encrypted** for your Windows account (Windows' own data protection), so another account, a backup or a copied folder can't use them.
-- **EDRCync listens on your own PC only** (127.0.0.1). It's reached from the phone through the direct, encrypted WebRTC link, never an open port.
+- **EDRCync listens on your own PC only** (127.0.0.1). The phone reaches it only through an encrypted WebRTC link: directly between your PC and your phone, or through Cloudflare's relay when a network blocks that. No port is opened on your PC or router.
 - **Wrong codes are limited:** 10 in 10 minutes from one address block that address for an hour.
 
 EDRC sends nothing about you or your game anywhere. It uses these services:
 
-- **The EDRC pairing service** (`edrc-pair.ed-territory-sync.workers.dev`, on Cloudflare). It introduces your phone to your PC and passes the start of each connection (which addresses to try). It also serves the remote page to the app, and EDRCync asks it for the newest version at start and every 6 hours. It never sees the video or your button presses. To skip the version check, start `EDRCync.exe --no-update-check`.
+- **The EDRC pairing service**, a small service on Cloudflare. It introduces your phone to your PC and passes the start of each connection (which addresses to try). It also serves the remote page to the app, and EDRCync asks it for the newest version at start and every 6 hours. It never sees the video or your button presses. To skip the version check, start `EDRCync.exe --no-update-check`.
 - **Updates are signed.** EDRCync installs an update only when its signature matches the release key built into EDRCync, and only from this repo's releases. The download is checked against the signed fingerprint before it runs. Nothing installs until you press Install.
 - **Cloudflare's STUN server** (`stun.cloudflare.com`). EDRCync and the phone ask it for their own internet address, so they can reach each other. To turn it off (then the phone works only on the PC's own network), set the Windows environment variable `EDRC_STUN` to `off`.
 - **Cloudflare's TURN relay.** When a network blocks the direct link, the video and controls go through Cloudflare's relay instead. It passes along packets that are already encrypted between your PC and your phone, so it can't see the picture or your presses. EDRCync gets short-lived relay logins (24 hours) from the pairing service once a phone is approved, checks that the relay answers, and tries again by itself if it can't reach it. With `EDRC_STUN` set to `off` it uses no relay either.
